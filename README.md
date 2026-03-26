@@ -126,7 +126,7 @@ Fetch data from an api
 
 #### Requirements:
 
-- When navigating to "explore" tab, fetch colelction of products from
+- When navigating to "explore" tab, fetch collection of products from
 
 ```
 https://fakestoreapi.com/products
