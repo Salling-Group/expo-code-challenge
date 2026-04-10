@@ -1,13 +1,15 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
 
-export default function TabLayout() {
+
+export default function TabsLayout() {
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs >
       <Tabs.Screen
         name="index"
         options={{
-          title: "Home",
+          title: 'Home',
+          headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="home-outline" size={size} color={color} />
           ),
@@ -16,12 +18,25 @@ export default function TabLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: "Explore",
+          ...exploreScreenOptions,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="bulb-outline" size={size} color={color} />
+            <Ionicons name="cube-outline" size={size} color={color} />
           ),
         }}
       />
     </Tabs>
   );
 }
+
+const exploreScreenOptions = {
+ title: 'Explore',
+ headerShown: true,
+ headerTitle: 'Product Explore',
+ headerShadowVisible: false,
+ headerStyle: {
+   backgroundColor: '#F2F2F2',
+ },
+ headerTitleStyle: {
+   fontWeight: '600' as const, 
+ },
+};
